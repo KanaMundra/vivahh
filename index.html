@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>मूंदड़ा परिवार आयोजन</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: warm, festive, practical — a family wedding diary in your pocket
+   IDEA: the printed shaadi card + the halwai's menu card, held in one hand
+   PICTURE: a marigold toran strung across the header, the working lists below it
+   COLOUR and TYPE: deep maroon dominant, marigold support, leaf green accent; Mukta for Devanagari and Latin
+   LAYOUT: sticky header, one column, bottom tab bar for thumbs */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0d0e);--card:light-dark(#fff8ee,#26161a);--ink:light-dark(#2a1215,#f7e9e3);
+--muted:light-dark(#7a5a5c,#c9a9a6);--line:light-dark(#efdccb,#3e262a);
+--maroon:light-dark(#8b1e24,#e0626a);--deep:#6e141a;--gold:light-dark(#e8a317,#f2b53a);--leaf:light-dark(#2f7d32,#7cc47f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.toran{display:block;width:100%;height:26px;margin-bottom:6px}
+header h1{margin:0;font-size:24px;line-height:1.1;font-weight:800}
+header p{margin:2px 0 0;font-size:14px;color:#f6d9a8}
+main{max-width:720px;margin:0 auto;padding:14px 14px 24px}
+section[hidden]{display:none}
+h2{font-size:22px;margin:6px 0 10px;color:var(--maroon);line-height:1.15}
+h3{font-size:17px;margin:18px 0 8px;color:var(--maroon)}
+.search{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-bottom:6px}
+.search:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.work{font-weight:700;font-size:17px;line-height:1.25}
+.sr{display:inline-block;min-width:26px;color:var(--muted);font-weight:600}
+.p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+.who{flex:1 1 140px;color:var(--ink)}
+.call{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--maroon);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.call svg{width:16px;height:16px}
+.wa{background:var(--leaf)}
+.pending{display:inline-block;margin-top:6px;font-size:13px;padding:2px 10px;border-radius:999px;background:light-dark(#fdebc8,#4a3313);color:light-dark(#7a4a00,#f2c879)}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{flex:none;font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--maroon);background:transparent;color:var(--maroon);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--maroon);color:#fff}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.meal h4{margin:0 0 6px;font-size:18px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.badge{font-size:13px;font-weight:700;color:#fff;background:var(--gold);color:#3a2200;border-radius:999px;padding:1px 10px}
+.meal ul{margin:0;padding:0;list-style:none;columns:2;column-gap:14px}
+.meal li{break-inside:avoid;padding:3px 0 3px 14px;position:relative;font-size:16px}
+.meal li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.meal li ol{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--muted)}
+.meal li ol li::before{display:none}.meal li ol li{padding:0}
+.note{font-size:15px;line-height:1.45;padding:2px 0}
+.note b{color:var(--maroon)}
+.halwai{font-size:15px;color:var(--muted);margin:-4px 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{font:inherit;font-weight:700;min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--maroon);color:#fff}
+.stats{display:flex;gap:10px;margin:4px 0 10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--maroon)}
+.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:14px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.room{font-weight:800;font-size:18px;color:var(--maroon);white-space:nowrap}
+td.g{color:var(--muted)}
+.special{font-size:14px;color:var(--leaf);font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;border-radius:12px}
+nav a svg{width:24px;height:24px}
+nav a[aria-current=page]{color:var(--maroon);background:var(--card)}
+@media(min-width:700px){.meal ul{columns:3}}
+@media(max-width:360px){.meal ul{columns:1}}
+@media(prefers-reduced-motion:no-preference){.flower{transform-origin:center;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:translateY(1.5px)}}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="toran" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 3 Q90 14 180 3 T360 3" fill="none" stroke="#f6d9a8" stroke-width="1.2"/>
+    <g id="flowers"></g>
+  </svg>
+  <h1>मूंदड़ा परिवार आयोजन</h1>
+  <p>भैरव रिसोर्ट, बस्सी · 30 नवंबर – 2 दिसंबर 2026</p>
+</header>
+
+<main>
+  <section id="contacts" aria-labelledby="h-c">
+    <h2 id="h-c">संपर्क सूची</h2>
+    <input class="search" id="q" type="search" placeholder="नाम, काम या नंबर खोजें" aria-label="संपर्क खोजें">
+    <div id="clist"></div>
+  </section>
+
+  <section id="menu" aria-labelledby="h-m" hidden>
+    <h2 id="h-m">भोजन मेनू</h2>
+    <p class="halwai">हलवाई गौरव गोपाल, ब्यावर</p>
+    <div class="chips" id="days" role="group" aria-label="दिन चुनें"></div>
+    <div id="mlist"></div>
+  </section>
+
+  <section id="rooms" aria-labelledby="h-r" hidden>
+    <h2 id="h-r">रूम लिस्ट</h2>
+    <div class="seg" role="group" aria-label="लिस्ट चुनें">
+      <button type="button" data-l="0" aria-pressed="true">Room List 1</button>
+      <button type="button" data-l="1" aria-pressed="false">Room List 2</button>
+    </div>
+    <div class="stats" id="rstats"></div>
+    <table>
+      <thead><tr><th>क्र.</th><th>रूम</th><th class="n">क्षमता</th><th>मेहमान</th></tr></thead>
+      <tbody id="rlist"></tbody>
+    </table>
+  </section>
+</main>
+
+<nav aria-label="मुख्य">
+  <a href="#contacts" data-v="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>संपर्क</a>
+  <a href="#menu" data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h18a9 9 0 0 1-18 0zM12 4v4M8 6l1 2M16 6l-1 2"/></svg>मेनू</a>
+  <a href="#rooms" data-v="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg>रूम</a>
+</nav>
+
+<script>
+{
+const C = [
+ {g:'व्यवस्था', items:[
+  ['महेश्वरी भवन',[['आशीष नवाल','9602414919']]],
+  ['भैरव रिसोर्ट',[['दीपक ओझा','9929283193'],['किशन जी','9680528904']]],
+  ['टेंट लाइट',[['नारायण ओझा','9928452901'],['रमेश ओझा','9636698832'],['विनोद ओझा','9950842077']]],
+  ['हलवाई',[['पप्पू भाई ब्यावर','9460546524']]],
+  ['केटरिंग',[['नारायण शर्मा','7742451838']]],
+  ['स्टाल ममता चाट, तंदूर सब्जी फ्राई',[['सोहन लाल साहू','9928028587'],['सोहन लाल साहू (व्हाट्सएप)','7424808587','wa']]],
+  ['मजदूर',[['भेरू लाल जी','9929251682']]],
+  ['कच्चा खाना बाटी',[['लादू लाल जी','9929613964']]],
+  ['पानी कैन',[['राजेंद्र सिंह','9929252513']]],
+  ['फूल माला',[['बहादुर माली','7297040897']]],
+  ['सब्जी मंडी',[['नारायण ओझा','9928452901']]],
+  ['चाय कॉफी',[['भेरूलाल जाट','8290001206'],['भेरूलाल जाट','9549646352']]],
+  ['बर्फ',[['मोनू व्यास','8890025601']]],
+  ['डेयरी',[['शीतल जी','9928256931'],['लाला जी','9784494650']]],
+  ['ट्रेक्टर + ट्रॉली',[['गोपाल माली','9660516408']]],
+  ['आइसक्रीम / शेक',[['आशीष जूस, समुंदर भैया','9829910631']]],
+  ['डी फ्रिज वाला',[['बबलू जी','8890455688'],['कालू जी','9784278230'],['कालू जी','9251037234']]],
+  ['नमकीन वाला',[['अनिल','9928357737']]],
+  ['सोडा शिकंजी',[]],
+  ['गैस सिलेंडर',[]],
+  ['तवा रोटी बस्सी',[['तवा रोटी','7023605114']]],
+  ['फ्रूट वाला',[]]
+ ]},
+ {g:'होटल और समारोह', items:[
+  ['होटल लक्ष्मी नाथ',[['होटल','9001209176']]],
+  ['होटल राज श्री',[['होटल','9928183204']]],
+  ['होटल भैरवनाथ',[['होटल','7300256666']]],
+  ['फोटोग्राफर',[['आशीष','7742579579']]],
+  ['घोड़ी',[['विक्रम सिंह भोपाजी','9680061208']]],
+  ['बैंड (पारस बैंड)',[['नबी भाई','9829133589']]],
+  ['पंडितजी',[['सुखदेव जी','9829537404']]],
+  ['ढोल मनसोरी',[['अम्बा लाल','9799263556']]],
+  ['डीजे साउंड',[['दशरथ माली','9950517456'],['दीपक जी','8875391910']]],
+  ['फूल माला',[['बहादुर माली','7297040897']]],
+  ['एंकर',[['हिमांशु शुक्ला','7737685253'],['सौरभ जी झंवर','8005754443']]],
+  ['दुल्हा दुल्हन एंट्री',[['सौरभ जी झंवर','8005754443']]],
+  ['बिंदोली लाइट',[['बाबूलाल','9079045323']]]
+ ]}
+];
+
+const M = [
+ {d:'30 नवंबर', meals:[
+  {t:'शाम भोजन', c:200, i:['दिलजानी कलाकंद','आलू मटर','टमाटर मिर्ची','पूड़ी','पकौड़ी','गरम राब']}
+ ]},
+ {d:'1 दिसंबर', meals:[
+  {t:'सुबह नाश्ता', c:200, i:['गाजर कलाकंद हलवा','काजू पिस्ता रोल','उपमा आचार','भावनगरी गठिया मिर्ची','दूध जलेबी','खमण-मिर्ची','चाय, कॉफी (स्टाल)','कुकीज़ 3 तरह','पानी केकेन','समोसा','राज-भोग']},
+  {t:'सुबह भोजन', c:300, i:['कोकोनट क्रीम','बिकानेरी गोंद पाक','ड्राईफ्रूट लापसी','मटर पनीर','मसाला भिंडी','वेज पुलाव','खस्ता कचोरी','हरी, मीठी चटनी','पूड़ी, चपाती (स्टाल)','पापड़ कतरन','पनीर पकौड़ा']},
+  {t:'हल्दी', i:['फ्रेंच फ्राइज','पनीर पकौड़ा','पानी बोतल']},
+  {t:'स्वागत (सगाई)', i:['स्टिक मिठाई','गुड','चॉकलेट','गुलाब पत्ति','तिलक कंकू','काजू बादाम फ्राई','पानी बोतल']},
+  {t:'सगाई दिन 3.15 बजे', i:['पपड़ी चाट','पनीर टिक्का मसाला','चाय','कॉफी','सेक (चीकू)','पानी बोतल']},
+  {t:'शाम भोजन', c:500, i:['मूंग दाल हलवा','काजू पिस्ता बिस्किट','शाही जामुन','हल्दी मटर','आलू प्याज घी में','तुहर दाल','सादा चावल','सादा दही','पराठा 3 तरह','आलू बड़ा','पूड़ी','हरी, मीठी चटनी']},
+  {t:'स्टाल', i:['मंचूरियन','टमाटर सूप','छोला खुलचा','क्रिस्पी कॉर्न','तवा मिक्स सब्जी','अथाना मिर्च','चपाती','पानी बोतल','पानी पुरी']}
+ ]},
+ {d:'2 दिसंबर', meals:[
+  {t:'सुबह नाश्ता', c:300, i:['सीताफल रबड़ी','काजू बटर स्कोज हलवा','मैसूर पाक','दूध फिनी','पोहा, नमकीन','खाकरा बटर','दाल पकवान','कड़ी कचौरी','काजू, बादाम फ्राई','हरी, मीठी चटनी','वेज सैंडविज','फ्रूट 3 तरह','उत्तपम (स्टाल)','ड्राईफ्रूट चाट (स्टाल)','पानी बोतल','चाय, कॉफी']},
+  {t:'सुबह भोजन', c:500, i:['बादाम चूरमा','केसरिया चावल','फ्रूट क्रीम','नमकीन चावल','मिक्स दाल','बेसन गट्टा','खिचड़ी दही','रोस्टेड पापड़','मिक्स वेज पकौड़ा','लहसुन चटनी','हरी चटनी','कचुमर सलाद','जगरा बाटी','छाछ','तलमा बाटी','पानी बोतल']},
+  {t:'शाम भोजन', c:1000, i:['काजू पाइनएप्पल अफसाना','रबड़ी घेवर','काजू अखरोट हलवा','रोज पेटल बर्फी','रस माधुरी (बोट में)','केसर कलाकंद गरम','केर सांगरी','पनीर लावाबदार','वेज पुलाव','मिर्ची बड़ा','आलू बड़ा','सेव पपड़ी लाइव','अंगूरी दही बड़ा','पूड़ी 2 तरह','हरी, मीठी चटनी','गर्म राब','बेसन मिर्ची']},
+  {t:'स्टाल', i:['जीनी डोसा 2','आलू टिक्की 2','पास्ता रेड एंड व्हाइट','चाइनीज भेल 1','चाउमीन 1','दाल फ्राई 1','सेव टमाटर 1','तंदूर 2','चपाती 2',['लाइव सब्जी 4 तरह',['ग्वार फली','भिंडी फ्राई','आलू प्याज','गोभी']],'ग्रीन सलाद','आचार 2 तरह']}
+ ], notes:[
+  ['स्वागत','तिलक, गुड, स्टिक मिठाई'],
+  ['मायरा','माला, गुलाब पत्ती, काजू बादाम फ्राई, आइसक्रीम'],
+  ['तोरण','स्टिक मिठाई, गुलाब पत्ती, पानी बोतल, गुड़ तिलक, सिक्का, ड्राईफ्रूट, जूस'],
+  ['मिठाई','बधाई लड्डू 150 नग · मिठाई पैकेट 500 ग्राम वाले 80 · लड्डू 40 KG']
+ ]}
+];
+
+const R = [
+ [[104,'गणपति स्थापना कक्ष'],[105,4],[106,4],[301,4],[302,4],[303,6],[304,6],[305,4],[306,5],[307,5],[401,4],[402,4],[403,6],[404,6],[405,4],[406,5],[407,5],[408,4],[409,5],[410,5],[411,5],[412,4],[415,6]],
+ [[101,4],[102,4],[103,6],[107,4],[108,6],[308,4],[309,5],[310,5],[311,5],[312,4],[315,6]]
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+
+/* toran flowers */
+{
+  let f = '';
+  for (let i = 0; i < 19; i++) {
+    const x = 9 + i * 19, y = 3 + 11 * Math.sin(Math.PI * ((x % 180) / 180)) * 0.95;
+    const col = i % 3 === 1 ? '#c0392b' : '#f2a20c';
+    f += `<g class="flower" style="animation-delay:${(i % 5) * .3}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 7}" stroke="#2f7d32" stroke-width="1.2"/><circle cx="${x}" cy="${y + 9}" r="4.2" fill="${col}"/><circle cx="${x}" cy="${y + 9}" r="1.6" fill="#ffe08a"/></g>`;
+  }
+  document.getElementById('flowers').innerHTML = f;
+}
+
+/* contacts */
+const clist = document.getElementById('clist'), q = document.getElementById('q');
+function renderContacts() {
+  const s = q.value.trim().toLowerCase();
+  let html = '', sr = 0, shown = 0;
+  for (const grp of C) {
+    let part = '';
+    grp.items.forEach((it, idx) => {
+      const [work, ppl] = it;
+      const hay = (work + ' ' + ppl.map(p => p[0] + ' ' + p[1]).join(' ')).toLowerCase();
+      if (s && !hay.includes(s)) return;
+      shown++;
+      const rows = ppl.length ? ppl.map(([n, num, t]) =>
+        `<div class="p"><span class="who">${esc(n)}</span><a class="call${t === 'wa' ? ' wa' : ''}" href="${t === 'wa' ? 'https://wa.me/91' + num : 'tel:+91' + num}">${t === 'wa' ? 'WhatsApp' : phone} ${esc(num)}</a></div>`).join('')
+        : '<span class="pending">नंबर बाकी है</span>';
+      part += `<div class="card"><div class="work"><span class="sr">${idx + 1}.</span>${esc(work)}</div>${rows}</div>`;
+    });
+    if (part) html += `<h3>${esc(grp.g)}</h3>` + part;
+  }
+  clist.innerHTML = shown ? html : '<p class="empty">कोई संपर्क नहीं मिला</p>';
+}
+q.addEventListener('input', renderContacts);
+renderContacts();
+
+/* menu */
+const days = document.getElementById('days'), mlist = document.getElementById('mlist');
+let day = 0;
+try { day = +(localStorage.getItem('menuDay') || 0) || 0; } catch (e) {}
+function li(x) {
+  return Array.isArray(x) ? `<li>${esc(x[0])}<ol>${x[1].map(y => `<li>${esc(y)}</li>`).join('')}</ol></li>` : `<li>${esc(x)}</li>`;
+}
+function renderMenu() {
+  days.innerHTML = M.map((m, i) => `<button type="button" class="chip" data-d="${i}" aria-pressed="${i === day}">${esc(m.d)}</button>`).join('');
+  const m = M[day];
+  mlist.innerHTML = m.meals.map(x => `<div class="meal"><h4>${esc(x.t)}${x.c ? `<span class="badge">${x.c} मेंबर</span>` : ''}</h4><ul>${x.i.map(li).join('')}</ul></div>`).join('')
+    + (m.notes ? `<div class="meal"><h4>अन्य व्यवस्था</h4>${m.notes.map(([a, b]) => `<div class="note"><b>${esc(a)}</b> – ${esc(b)}</div>`).join('')}</div>` : '');
+}
+days.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  day = +b.dataset.d;
+  try { localStorage.setItem('menuDay', day); } catch (e) {}
+  renderMenu();
+});
+renderMenu();
+
+/* rooms */
+const seg = document.querySelector('.seg'), rlist = document.getElementById('rlist'), rstats = document.getElementById('rstats');
+let list = 0;
+function renderRooms() {
+  seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === list));
+  const rows = R[list];
+  const beds = rows.reduce((s, r) => s + (typeof r[1] === 'number' ? r[1] : 0), 0);
+  rstats.innerHTML = `<div class="stat"><b>${rows.length}</b><span>कुल रूम</span></div><div class="stat"><b>${beds}</b><span>कुल क्षमता (लोग)</span></div>`;
+  rlist.innerHTML = rows.map(([r, c], i) => `<tr><td>${i + 1}</td><td class="room">${r}</td>${typeof c === 'number' ? `<td class="n">${c}</td>` : `<td class="n special">${esc(c)}</td>`}<td class="g">—</td></tr>`).join('');
+}
+seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  list = +b.dataset.l; renderRooms();
+});
+renderRooms();
+
+/* routing */
+const views = ['contacts', 'menu', 'rooms'];
+function route() {
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'contacts';
+  views.forEach(x => document.getElementById(x).hidden = x !== v);
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
