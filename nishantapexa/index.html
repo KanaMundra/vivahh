@@ -87,18 +87,6 @@ section{padding:34px 0 6px}
 .pill{display:inline-block !important;width:auto;margin-top:6px !important;font-size:12px !important;font-weight:700;color:#fff !important;background:var(--leaf);border-radius:999px;padding:1px 10px}
 .pill.next{background:var(--gold);color:#3a2200 !important}
 
-.couple{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:5px;margin-bottom:12px}
-.couple button{font:inherit;cursor:pointer;min-height:52px;border:0;border-radius:14px;background:transparent;color:var(--ink);line-height:1.15}
-.couple button b{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:19px;display:block}
-.couple button small{font-size:12px;color:var(--muted)}
-.couple button[aria-pressed=true]{background:var(--maroon);color:#fff}
-.couple button[aria-pressed=true] small{color:#f6d9a8}
-.cinfo{background:linear-gradient(160deg,#fff3da,#ffe9e4);border:1px solid #f2c9a0;border-radius:16px;padding:12px 14px;margin-bottom:12px;text-align:center}
-.cinfo .nm{font-family:"Tiro Devanagari Hindi",serif;font-size:24px;color:var(--maroon);line-height:1.2}
-.cinfo .nm i{font-style:normal;font-size:15px;color:var(--gold);display:block}
-.cinfo .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;font-size:13.5px;line-height:1.4;color:var(--muted)}
-.cinfo .pr b{display:block;color:var(--ink);font-size:14px}
-
 /* venues */
 .venues{display:grid;gap:12px}
 .venue{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
@@ -192,11 +180,6 @@ footer .small{font-size:13px;color:#c9a39a}
       <svg viewBox="0 0 24 24" fill="none" stroke="#7a1820" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
       <h2 id="h-k" class="disp">मांगलिक कार्यक्रम</h2>
     </div>
-    <div class="couple" id="couple" role="group" aria-label="विवाह चुनें">
-      <button type="button" data-c="0" aria-pressed="true"><b>निशान्त – अपेक्षा</b><small>30 नवं – 2 दिसं · बस्सी</small></button>
-      <button type="button" data-c="1" aria-pressed="false"><b>काजल – राहुल</b><small>4 – 5 दिसं · भीलवाड़ा</small></button>
-    </div>
-    <div id="cinfo"></div>
     <div class="days" id="days" role="group" aria-label="दिन चुनें"></div>
     <div id="day"></div>
   </section>
@@ -233,10 +216,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* ===== Edit here ===== */
 const VENUES = {
   ghar:  {n:'निवास स्थान', a:'लक्ष्मीनाथ कॉलोनी, बस्सी', q:'Laxminath Colony Bassi Chittorgarh'},
-  resort:{n:'भैरव रिसोर्ट', a:'NH 27, बस्सी', q:'Bhairav Resort Bassi Chittorgarh'},
-  bhavan:{n:'संजय कॉलोनी माहेश्वरी भवन', a:'केशव पोरवाल हॉस्पिटल के पास, भीलवाड़ा', q:'Sanjay Colony Maheshwari Bhawan Bhilwara'}
+  resort:{n:'भैरव रिसोर्ट', a:'NH 27, बस्सी', q:'Bhairav Resort Bassi Chittorgarh'}
 };
-const DAYS_N = [
+const DAYS = [
  {d:'2026-11-30', day:'30 नवंबर', wd:'सोमवार', v:'ghar', ev:[
    ['09:00','बड़ा विनायक'],['10:00','कलश'],['18:30','बिन्दौली']]},
  {d:'2026-12-01', day:'1 दिसंबर', wd:'मंगलवार', v:'resort', ev:[
@@ -244,17 +226,6 @@ const DAYS_N = [
  {d:'2026-12-02', day:'2 दिसंबर', wd:'बुधवार', v:'resort', ev:[
    ['10:15','मायरा'],['15:15','वर निकासी'],['18:00','स्वरुचिभोज','सायं 6 बजे से'],
    ['19:00','ताजा तोरण','बारात भैरव रिसोर्ट, बस्सी', true]]}
-];
-const DAYS_K = [
- {d:'2026-12-04', day:'4 दिसंबर', wd:'शुक्रवार', v:'bhavan', ev:[
-   ['08:00','बड़ा विनायक'],['09:00','मंगल कलश'],['14:00','हल्दी रस्म'],['19:15','डी. जे. नाईट']]},
- {d:'2026-12-05', day:'5 दिसंबर', wd:'शनिवार', v:'bhavan', ev:[
-   ['07:15','बारात आगमन · ताजा तोरण','मंत्री परिवार, गंगरार (चित्तौड़गढ़) के यहां से', true],['08:15','बारात स्वागत'],['10:15','पाणिग्रहण संस्कार','', true],
-   ['18:30','आशीर्वाद समारोह एवं प्रीतिभोज','सायं 6.30 बजे से', true]]}
-];
-const COUPLES = [
- {days:DAYS_N, info:''},
- {days:DAYS_K, info:`<div class="cinfo"><div class="nm">सौ. कां. काजल<i>संग</i>चि. राहुल</div><div class="pr"><div><b>सुपुत्री</b>श्रीमती संगीता – श्री&nbsp;बसन्तीलालजी मुन्दड़ा, बस्सी</div><div><b>सुपुत्र</b>श्रीमती शारदादेवी – श्री&nbsp;प्रहलादरायजी मंत्री, गंगरार (चित्तौड़गढ़)</div></div></div>`}
 ];
 const WEDDING = '2026-12-02T19:00:00+05:30';
 /* Family contacts: add people as ['नाम', 'रिश्ता / भूमिका', '10-digit number'] */
@@ -283,7 +254,7 @@ const FAMILY = [
 const ts = (d, t) => Date.parse(d + 'T' + t + ':00+05:30');
 const period = h => h < 12 ? 'प्रातः' : h < 16 ? 'दोपहर' : h < 20 ? 'सायं' : 'रात्रि';
 const fmt = t => { let [h, m] = t.split(':').map(Number); const p = period(h); h = h % 12 || 12; return [m ? `${h}:${String(m).padStart(2, '0')}` : `${h} बजे`, p]; };
-const allEv = [...DAYS_N, ...DAYS_K].flatMap(x => x.ev.map(e => ts(x.d, e[0]))).sort((a, b) => a - b);
+const allEv = DAYS.flatMap(x => x.ev.map(e => ts(x.d, e[0])));
 const mapUrl = q => 'https://maps.google.com/?q=' + encodeURIComponent(q);
 
 /* countdown */
@@ -303,16 +274,13 @@ tick(); setInterval(tick, 1000);
 
 /* timeline */
 const daysEl = document.getElementById('days'), dayEl = document.getElementById('day');
-const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-let cpl = today > DAYS_N[DAYS_N.length - 1].d ? 1 : 0;
-let DAYS = COUPLES[cpl].days;
-const pickDay = () => { const i = DAYS.findIndex(x => x.d >= today); return i < 0 ? (today < DAYS[0].d ? 0 : DAYS.length - 1) : i; };
-let cur = pickDay();
-const coupleEl = document.getElementById('couple'), cinfo = document.getElementById('cinfo');
+let cur = (() => {
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const i = DAYS.findIndex(x => x.d >= today);
+  return i < 0 ? DAYS.length - 1 : i;
+})();
 function renderDay() {
   const now = Date.now(), nextT = allEv.find(t => t > now);
-  coupleEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === cpl));
-  cinfo.innerHTML = COUPLES[cpl].info;
   daysEl.innerHTML = DAYS.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}"><small>${esc(x.wd)}</small><b>${esc(x.day)}</b></button>`).join('');
   const x = DAYS[cur], v = VENUES[x.v];
   dayEl.innerHTML = `<div class="dayinfo"><span>${esc(v.n)} · ${esc(v.a)}</span><a href="${mapUrl(v.q)}">नक्शा देखें ›</a></div>
@@ -323,7 +291,6 @@ function renderDay() {
       return `<li class="ev ${cls}"><div class="t"><b>${tt}</b><span>${pp}</span></div><div class="w"><b>${esc(n)}</b>${note ? `<span>${esc(note)}</span>` : ''}${pill}</div></li>`;
     }).join('')}</ul>`;
 }
-coupleEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cpl = +b.dataset.c; DAYS = COUPLES[cpl].days; cur = pickDay(); renderDay(); });
 daysEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; renderDay(); });
 renderDay(); setInterval(renderDay, 60e3);
 
