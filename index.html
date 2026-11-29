@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>मूंदड़ा परिवार आयोजन</title>
+<title>मुन्दड़ा परिवार विवाहोत्सव</title>
 <meta name="theme-color" content="#6e141a">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";else document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -81,7 +81,32 @@ td.n,th.n{text-align:right;white-space:nowrap}
 td.room{font-weight:800;font-size:18px;color:var(--maroon);white-space:nowrap}
 td.g{color:var(--muted)}
 .special{font-size:14px;color:var(--leaf);font-weight:700}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+
+.couples{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.cp b{display:block;font-size:17px;line-height:1.2;color:var(--maroon)}
+.cp i{font-style:normal;font-size:13px;color:var(--muted)}
+.cp span{display:block;font-size:13px;margin-top:4px;color:var(--ink)}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:8px 0 4px}
+.dayhead b{font-size:19px;color:var(--maroon)}
+.dayhead span{font-size:14px;color:var(--muted)}
+.place{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;margin-bottom:8px}
+.place a{color:var(--maroon);font-weight:700;font-size:14px;white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:86px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.ev{display:grid;grid-template-columns:76px 1fr;column-gap:22px;padding:10px 0;position:relative}
+.ev::before{content:"";position:absolute;left:81px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--bg)}
+.ev .t{text-align:right;line-height:1.1}
+.ev .t b{display:block;font-size:21px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ev .t span{font-size:13px;color:var(--muted)}
+.ev .w b{font-size:18px;line-height:1.25;display:block}
+.ev .w span{font-size:14px;color:var(--muted);display:block;line-height:1.4}
+.ev.past{opacity:.55}
+.ev.now::before{background:var(--leaf);box-shadow:0 0 0 3px var(--bg),0 0 0 6px color-mix(in srgb,var(--leaf) 35%,transparent)}
+.ev .w .tag,.tag{display:inline-block;width:auto;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:4px;background:var(--leaf);color:#fff}
+.ev .w .tag.next,.tag.next{background:var(--gold);color:#3a2200}
+.chip small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;border-radius:12px}
 nav a svg{width:24px;height:24px}
 nav a[aria-current=page]{color:var(--maroon);background:var(--card)}
@@ -96,8 +121,8 @@ nav a[aria-current=page]{color:var(--maroon);background:var(--card)}
     <path d="M0 3 Q90 14 180 3 T360 3" fill="none" stroke="#f6d9a8" stroke-width="1.2"/>
     <g id="flowers"></g>
   </svg>
-  <h1>मूंदड़ा परिवार आयोजन</h1>
-  <p>भैरव रिसोर्ट, बस्सी · 30 नवंबर – 2 दिसंबर 2026</p>
+  <h1>मुन्दड़ा परिवार विवाहोत्सव</h1>
+  <p>30 नवंबर – 5 दिसंबर 2026 · बस्सी · भीलवाड़ा</p>
   <button type="button" class="theme" id="theme" aria-label="डार्क मोड चालू करें">
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -106,7 +131,17 @@ nav a[aria-current=page]{color:var(--maroon);background:var(--card)}
 </header>
 
 <main>
-  <section id="contacts" aria-labelledby="h-c">
+  <section id="schedule" aria-labelledby="h-s">
+    <h2 id="h-s">मांगलिक कार्यक्रम</h2>
+    <div class="couples">
+      <div class="cp"><b>चि. निशान्त</b><i>संग</i><b>सौ. कां. अपेक्षा</b><span>बस्सी</span></div>
+      <div class="cp"><b>सौ. कां. काजल</b><i>संग</i><b>चि. राहुल</b><span>भीलवाड़ा</span></div>
+    </div>
+    <div class="chips" id="sdays" role="group" aria-label="दिन चुनें"></div>
+    <div id="slist"></div>
+  </section>
+
+  <section id="contacts" aria-labelledby="h-c" hidden>
     <h2 id="h-c">संपर्क सूची</h2>
     <input class="search" id="q" type="search" placeholder="नाम, काम या नंबर खोजें" aria-label="संपर्क खोजें">
     <div id="clist"></div>
@@ -134,6 +169,7 @@ nav a[aria-current=page]{color:var(--maroon);background:var(--card)}
 </main>
 
 <nav aria-label="मुख्य">
+  <a href="#schedule" data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>कार्यक्रम</a>
   <a href="#contacts" data-v="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>संपर्क</a>
   <a href="#menu" data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h18a9 9 0 0 1-18 0zM12 4v4M8 6l1 2M16 6l-1 2"/></svg>मेनू</a>
   <a href="#rooms" data-v="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/></svg>रूम</a>
@@ -290,6 +326,49 @@ seg.addEventListener('click', e => {
 renderRooms();
 
 /* routing */
+/* schedule */
+const S = [
+ {d:'2026-11-30', day:'30 नवंबर', wd:'सोमवार', who:'चि. निशान्त', place:'निवास – लक्ष्मीनाथ कॉलोनी, बस्सी', map:'Laxminath Colony Bassi Chittorgarh', ev:[
+  ['09:00','बड़ा विनायक'],['10:00','कलश'],['18:30','बिन्दौली']]},
+ {d:'2026-12-01', day:'1 दिसंबर', wd:'मंगलवार', who:'चि. निशान्त', place:'भैरव रिसोर्ट, बस्सी', map:'Bhairav Resort Bassi Chittorgarh', ev:[
+  ['10:15','हल्दी, मेहन्दी'],['15:15','सगाई समारोह'],['19:15','डी. जे. नाईट']]},
+ {d:'2026-12-02', day:'2 दिसंबर', wd:'बुधवार', who:'चि. निशान्त', place:'भैरव रिसोर्ट, बस्सी', map:'Bhairav Resort Bassi Chittorgarh', ev:[
+  ['10:15','मायरा'],['15:15','वर निकासी'],['18:00','स्वरुचिभोज','सायं 6 बजे से · NH 27, भैरव रिसोर्ट बस्सी'],
+  ['19:00','बारात · ताजा तोरण','ईनाणी परिवार (गुढ़ा नाथावतान, बुन्दी) के यहां, भैरव रिसोर्ट बस्सी']]},
+ {d:'2026-12-04', day:'4 दिसंबर', wd:'शुक्रवार', who:'सौ. कां. काजल', place:'संजय कॉलोनी माहेश्वरी भवन, भीलवाड़ा', map:'Sanjay Colony Maheshwari Bhawan Bhilwara', ev:[
+  ['08:00','बड़ा विनायक'],['09:00','मंगल कलश'],['14:00','हल्दी रस्म'],['19:15','डी. जे. नाईट']]},
+ {d:'2026-12-05', day:'5 दिसंबर', wd:'शनिवार', who:'सौ. कां. काजल', place:'संजय कॉलोनी माहेश्वरी भवन, भीलवाड़ा', map:'Sanjay Colony Maheshwari Bhawan Bhilwara', ev:[
+  ['07:15','बारात आगमन · ताजा तोरण','मंत्री परिवार (गंगरार, चित्तौड़गढ़) के यहां से'],['08:15','बारात स्वागत'],['10:15','पाणिग्रहण संस्कार'],
+  ['18:30','आशीर्वाद समारोह एवं प्रीतिभोज','सायं 6.30 बजे से · केशव पोरवाल हॉस्पिटल के पास']]}
+];
+const sdays = document.getElementById('sdays'), slist = document.getElementById('slist');
+const ts = (d, t) => Date.parse(d + 'T' + t + ':00+05:30');
+const allEv = S.flatMap(x => x.ev.map(e => ts(x.d, e[0])));
+function period(h) { return h < 12 ? 'प्रातः' : h < 16 ? 'दोपहर' : h < 20 ? 'सायं' : 'रात्रि'; }
+function fmt(t) { let [h, m] = t.split(':').map(Number); const p = period(h); h = h % 12 || 12; return [h + (m ? ':' + String(m).padStart(2, '0') : ' बजे'), p]; }
+let sday = (() => {
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  let i = S.findIndex(x => x.d >= today);
+  return i < 0 ? 0 : i;
+})();
+function renderSchedule() {
+  const now = Date.now();
+  const nextT = allEv.find(t => t > now);
+  sdays.innerHTML = S.map((x, i) => `<button type="button" class="chip" data-d="${i}" aria-pressed="${i === sday}"><small>${esc(x.wd)}</small>${esc(x.day)}</button>`).join('');
+  const x = S[sday];
+  slist.innerHTML = `<div class="dayhead"><b>${esc(x.who)}</b><span>${esc(x.wd)}, ${esc(x.day)} 2026</span></div>
+   <div class="place"><span>${esc(x.place)}</span><a href="https://maps.google.com/?q=${encodeURIComponent(x.map)}">नक्शा देखें ›</a></div>
+   <ul class="tl">${x.ev.map(([t, n, note]) => {
+     const st = ts(x.d, t), [tt, pp] = fmt(t);
+     const cls = now >= st && now < st + 2 * 3600e3 ? 'now' : st + 2 * 3600e3 <= now ? 'past' : '';
+     const tag = cls === 'now' ? '<span class="tag">अभी चल रहा है</span>' : st === nextT ? '<span class="tag next">अगला कार्यक्रम</span>' : '';
+     return `<li class="ev ${cls}"><div class="t"><b>${tt}</b><span>${pp}</span></div><div class="w"><b>${esc(n)}</b>${note ? `<span>${esc(note)}</span>` : ''}${tag}</div></li>`;
+   }).join('')}</ul>`;
+}
+sdays.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sday = +b.dataset.d; renderSchedule(); });
+renderSchedule();
+setInterval(renderSchedule, 60e3);
+
 /* theme toggle: light by default */
 const tbtn = document.getElementById('theme'), tlab = document.getElementById('themeLabel');
 function setTheme(t) {
@@ -301,9 +380,9 @@ function setTheme(t) {
 setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 tbtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-const views = ['contacts', 'menu', 'rooms'];
+const views = ['schedule', 'contacts', 'menu', 'rooms'];
 function route() {
-  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'contacts';
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'schedule';
   views.forEach(x => document.getElementById(x).hidden = x !== v);
   document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, 0);
