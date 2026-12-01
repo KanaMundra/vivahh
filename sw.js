@@ -1,5 +1,5 @@
 // Keeps the event app working offline at the venue.
-const CACHE = 'vivah-v4';
+const CACHE = 'vivah-v5';
 const FILES = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
